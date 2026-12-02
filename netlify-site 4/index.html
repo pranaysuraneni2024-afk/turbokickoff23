@@ -1,123 +1,37 @@
 <!DOCTYPE html>
-<html lang="en"><head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Turbo Kickoff — rocket-powered car soccer in your browser</title>
-<meta name="description" content="Play Turbo Kickoff, a 3D rocket-car soccer game that runs in your browser. 1v1, 2v2 and 3v3 against bots, wall driving, 17 customizable cars and 8 stadiums.">
-<meta name="theme-color" content="#070b18">
-<meta property="og:title" content="Turbo Kickoff — rocket-powered car soccer">
-<meta property="og:description" content="Boost, flip and drive up the walls in a 3D car-soccer game that runs right in your browser.">
-<meta property="og:type" content="website">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Patch notes · Turbo Kickoff</title><meta name="description" content="Turbo Kickoff patch notes: Update 1 hotfixes, version 1.0.1.">
+<meta name="theme-color" content="#070b18"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
-:root{--bg:#070b18;--fg:#eef1ff;--mut:rgba(238,241,255,.72);--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.12);--blue:#3da5ff;--org:#ff8a3d;--gold:#ffd84a;box-sizing:border-box}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.55;overflow-x:hidden}
-.orb{position:fixed;width:520px;height:520px;border-radius:50%;filter:blur(110px);opacity:.28;z-index:-1;animation:drift 18s ease-in-out infinite alternate}
-.o1{background:var(--blue);top:-140px;left:-120px}.o2{background:var(--org);bottom:-160px;right:-120px;animation-delay:-6s}.o3{background:#9a5cff;top:38%;left:42%;width:380px;height:380px;animation-delay:-11s}
-@keyframes drift{to{transform:translate(70px,50px) scale(1.15)}}
-.w{max-width:1100px;margin:0 auto;padding:0 22px}
-nav{position:sticky;top:0;z-index:5;backdrop-filter:blur(14px);background:rgba(7,11,24,.6);border-bottom:1px solid var(--line)}
-nav .w{display:flex;align-items:center;justify-content:space-between;height:62px}
-.logo{font-weight:800;font-size:20px;display:flex;gap:10px;align-items:center;color:var(--fg);text-decoration:none}
-.logo img{width:30px;height:30px}
-nav a.l{color:var(--mut);text-decoration:none;margin-left:22px;font-size:15px}nav a.l:hover{color:var(--fg)}
-.btn{display:inline-block;background:linear-gradient(135deg,#ffd84a,#ffb02e);color:#10162a;font-weight:800;font-size:18px;padding:15px 30px;border-radius:14px;text-decoration:none;box-shadow:0 10px 40px rgba(255,200,50,.28);transition:transform .15s,box-shadow .15s}
-.btn:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 14px 50px rgba(255,200,50,.42)}
-.btn.g{background:transparent;color:var(--fg);border:1.5px solid rgba(255,255,255,.3);box-shadow:none;margin-left:10px;padding:13.5px 28.5px}
-.hero{text-align:center;padding:84px 0 40px}
-.tag{display:inline-block;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 16px;font-size:14px;color:var(--mut);margin-bottom:22px}
-h1{font-size:clamp(40px,8vw,84px);line-height:1.02;margin:0 0 20px;letter-spacing:-.02em}
-.grad{background:linear-gradient(90deg,var(--blue),#b08cff,var(--org));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{font-size:clamp(17px,2.4vw,22px);color:var(--mut);max-width:680px;margin:0 auto 32px}
-.stage{position:relative;height:170px;margin-top:54px}
-.ball{position:absolute;left:50%;top:0;width:96px;height:96px;margin-left:-48px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#9aa6d6);box-shadow:0 0 70px rgba(130,170,255,.7);animation:bounce 2.2s cubic-bezier(.3,.6,.4,1) infinite}
-@keyframes bounce{0%,100%{transform:translateY(60px)}50%{transform:translateY(-8px)}}
-.car{position:absolute;bottom:18px;width:150px;height:40px;border-radius:12px 12px 8px 8px}
-.car::before{content:"";position:absolute;left:30px;top:-18px;width:70px;height:24px;border-radius:12px 14px 0 0;background:inherit;filter:brightness(1.25)}
-.car::after{content:"";position:absolute;left:18px;bottom:-10px;width:114px;height:20px;background:radial-gradient(circle at 12px 10px,#111 11px,transparent 12px),radial-gradient(circle at 102px 10px,#111 11px,transparent 12px)}
-.cb{left:calc(50% - 330px);background:var(--blue);box-shadow:-40px 0 60px rgba(61,165,255,.55);animation:rl 4.4s ease-in-out infinite alternate}
-.co{left:calc(50% + 180px);background:var(--org);box-shadow:40px 0 60px rgba(255,138,61,.55);animation:rr 4.4s ease-in-out infinite alternate}
-@keyframes rl{to{transform:translateX(70px)}}@keyframes rr{to{transform:translateX(-70px)}}
-.floor{position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,transparent,var(--blue),var(--org),transparent)}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;margin:56px 0 10px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center}
-.stat b{display:block;font-size:38px;background:linear-gradient(90deg,var(--gold),var(--org));-webkit-background-clip:text;background-clip:text;color:transparent}
-.stat span{color:var(--mut);font-size:14px}
-section{padding:64px 0 8px}
-h2{font-size:clamp(28px,4.5vw,44px);margin:0 0 10px;letter-spacing:-.01em}
-.sub{color:var(--mut);max-width:640px;margin:0 0 30px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;transition:transform .2s,border-color .2s,background .2s}
-.card:hover{transform:translateY(-5px);border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.09)}
-.card .ic{font-size:30px}.card h3{margin:10px 0 6px;font-size:20px}.card p{margin:0;color:var(--mut);font-size:15px}
-.chips{display:flex;flex-wrap:wrap;gap:10px}
-.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 18px;font-size:15px;transition:.2s}.chip:hover{background:linear-gradient(90deg,rgba(61,165,255,.3),rgba(255,138,61,.3));transform:scale(1.05)}
-.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
-.key{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-kbd{font:700 14px system-ui;background:rgba(255,255,255,.14);border:1px solid var(--line);border-bottom-width:3px;border-radius:8px;padding:4px 10px;white-space:nowrap}
-details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:12px}
-summary{cursor:pointer;font-weight:700;font-size:17px}details p{color:var(--mut);margin:10px 0 0}
-.cta{margin:70px 0 0;text-align:center;background:linear-gradient(135deg,rgba(61,165,255,.2),rgba(255,138,61,.2));border:1px solid var(--line);border-radius:24px;padding:56px 22px}
-.cta h2{margin-bottom:18px}
-footer{padding:44px 0 calc(env(safe-area-inset-bottom,0px) + 44px);text-align:center;color:var(--mut);font-size:14px}
-.rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
-@media (max-width:760px){nav a.l{display:none}.cb{left:calc(50% - 230px)}.co{left:calc(50% + 80px)}.btn.g{margin:12px 0 0}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
-</style></head><body>
-<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
-<nav><div class="w"><a class="logo" href="/"><img src="/favicon.svg" alt="">Turbo Kickoff</a><div><a class="l" href="#features">Features</a><a class="l" href="#garage">Garage</a><a class="l" href="#how">How to play</a><a class="l" href="#faq">FAQ</a> <a class="btn" style="padding:9px 20px;font-size:15px;margin-left:16px" href="/play/">Play</a></div></div></nav>
-<main class="w">
-<header class="hero">
-<div class="tag">⚡ Plays right in your browser · no download</div>
-<h1>Rocket-powered<br><span class="grad">car soccer</span></h1>
-<p>Boost, flip and drive up the walls in fast 3D matches against bots. Build your dream car and take it to eight different stadiums.</p>
-<a class="btn" href="/play/">▶ Play now</a><a class="btn g" href="#features">See what’s inside</a>
-<div class="stage"><div class="car cb"></div><div class="ball"></div><div class="car co"></div><div class="floor"></div></div>
-</header>
-<div class="stats rv">
-<div class="stat"><b data-n="17">0</b><span>car bodies</span></div><div class="stat"><b data-n="20">0</b><span>decals</span></div><div class="stat"><b data-n="8">0</b><span>stadiums</span></div><div class="stat"><b data-n="8">0</b><span>boost effects</span></div><div class="stat"><b data-n="12">0</b><span>wheel sets</span></div><div class="stat"><b data-n="10">0</b><span>toppers and trails</span></div>
+:root{--bg:#070b18;--fg:#eef1ff;--mut:rgba(238,241,255,.72);--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(60% 40% at 20% 0,rgba(61,165,255,.2),transparent),radial-gradient(50% 40% at 90% 100%,rgba(255,138,61,.18),transparent),var(--bg);color:var(--fg);font-family:system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.6}
+.w{max-width:760px;margin:0 auto;padding:36px 22px calc(env(safe-area-inset-bottom,0px) + 60px)}
+a{color:#8cc4ff}.back{display:inline-block;margin-bottom:26px;text-decoration:none}
+h1{font-size:clamp(32px,6vw,52px);margin:0 0 6px;letter-spacing:-.02em}.sub{color:var(--mut);margin:0 0 30px}
+.ver{border:1px solid var(--line);background:rgba(255,255,255,.05);border-radius:18px;padding:22px 24px;margin-bottom:18px}
+.ver h2{margin:0 0 4px;font-size:24px}.date{color:var(--mut);font-size:14px;margin-bottom:12px}
+h3{margin:18px 0 6px;font-size:16px;text-transform:uppercase;letter-spacing:.08em;color:#ffd84a}
+ul{margin:0;padding-left:20px;color:var(--mut)}li{margin:5px 0}
+.btn{display:inline-block;background:linear-gradient(135deg,#ffd84a,#ffb02e);color:#10162a;font-weight:800;padding:13px 26px;border-radius:12px;text-decoration:none;margin-top:10px}
+</style></head><body><div class="w">
+<a class="back" href="/">← Turbo Kickoff</a>
+<h1>Patch notes</h1><p class="sub">What changed in each update.</p>
+<div class="ver"><h2>Update 1 · v1.0.1</h2><div class="date">Post-launch hotfixes · November 30 – December 2</div>
+<h3>Bug fixes</h3><ul>
+<li>Bots no longer get trapped inside the goals. They stay out of the goal area during normal play, turn around when they drift in, and back up when they get pinned against a wall. In five-minute test matches, bots that needed a stuck reset went from as many as 16 to 0–1.</li>
+<li>Cars driving along the goal posts at the end walls are no longer teleported back to the kickoff spot. Test matches that had up to 15 of these resets now have none, and a car that clips a corner is pushed back into the arena instead.</li>
+</ul>
+<h3>Performance and stability</h3><ul>
+<li>Fixed a memory leak. Stadiums, cars, wheels, trails and effects now free their graphics memory when they are replaced, so long sessions with many matches no longer slow down over time.</li>
+<li>Particle effects do no work when nothing is on screen.</li>
+<li>Bot role assignments are updated ten times a second instead of on every physics step, which lowers CPU use in 3v3 matches.</li>
+</ul>
+<h3>Interface</h3><ul>
+<li>The Blue and Orange labels on the scoreboard are smaller so the score fits on narrow screens.</li>
+<li>Dragging the garage preview on a touch screen no longer scrolls the page.</li>
+<li>The version number now appears in the menu.</li>
+</ul>
+<h3>Balance</h3><ul><li>No balance changes in this patch.</li></ul>
 </div>
-<section id="features"><h2 class="rv">Everything you need for a match</h2><p class="sub rv">A full car-soccer game with real physics, bots to play against, and plenty to unlock.</p>
-<div class="grid">
-<div class="card rv"><div class="ic">⚽</div><h3>Classic matches</h3><p>1v1, 2v2 or 3v3, Blue against Orange. Pick 3, 5 or 7 minutes, kickoff after every goal, overtime if it’s tied.</p></div>
-<div class="card rv"><div class="ic">🤖</div><h3>Bots with three levels</h3><p>Easy bots make mistakes, Medium bots rotate and defend, and Hard bots react fast and try aerials and saves.</p></div>
-<div class="card rv"><div class="ic">🧗</div><h3>Drive on the walls</h3><p>Curved walls and ceilings let you climb, flip and boost through the air. Hit an enemy at supersonic speed to demolish them.</p></div>
-<div class="card rv"><div class="ic">🎯</div><h3>Free Play practice</h3><p>No timer and no opponents. Work on shots, aerials, dribbling and wall hits, with an unlimited boost option.</p></div>
-<div class="card rv"><div class="ic">🏆</div><h3>Challenges and career</h3><p>Complete challenges for coins and new cars, earn XP, level up, and track your stats and match history.</p></div>
-<div class="card rv"><div class="ic">💥</div><h3>Goal explosions</h3><p>Fireworks, confetti cannons, a supernova, or a lightning storm when you score.</p></div>
-</div></section>
-<section id="garage"><h2 class="rv">Make the car yours</h2><p class="sub rv">Every car drives the same, so style is up to you. Preview anything in the garage, even items you haven’t unlocked yet.</p>
-<div class="grid">
-<div class="card rv"><div class="ic">🚗</div><h3>17 car bodies</h3><p>From the balanced Starter to a pickup, a hover car, an armored tank and a long low racer.</p></div>
-<div class="card rv"><div class="ic">🎨</div><h3>Paint and decals</h3><p>Choose paint colors and finishes, then stack up to three decals and set their color, size, rotation and placement.</p></div>
-<div class="card rv"><div class="ic">🛞</div><h3>Wheels, toppers, trails</h3><p>Twelve wheel designs, ten roof toppers like a halo or a UFO, and ten trails that follow you around the field.</p></div>
-<div class="card rv"><div class="ic">🎁</div><h3>Mystery crates</h3><p>One crate can drop anything you don’t own yet: cars, decals, boosts, explosions, wheels, toppers or trails.</p></div>
-</div>
-<div class="chips rv" style="margin-top:26px"><span class="chip">Inferno</span><span class="chip">Plasma</span><span class="chip">Vortex</span><span class="chip">Comet</span><span class="chip">Arc</span><span class="chip">Aurora</span><span class="chip">Firestorm</span><span class="chip">Pulse Drive</span></div>
-</section>
-<section id="stadiums"><h2 class="rv">Eight stadiums</h2><p class="sub rv">Different looks, identical rules. Choose one, or let the game pick at random.</p>
-<div class="chips rv"><span class="chip">🌃 Neon Dome</span><span class="chip">🏜️ Desert Oasis</span><span class="chip">❄️ Frozen Arena</span><span class="chip">🌋 Volcano Rift</span><span class="chip">🌿 Sky Garden</span><span class="chip">🏙️ Cyber City</span><span class="chip">🌊 Deep Ocean</span><span class="chip">🛰️ Orbital Station</span></div></section>
-<section id="how"><h2 class="rv">How to play</h2><p class="sub rv">Keyboard controls. A mouse isn’t needed during a match.</p>
-<div class="keys rv">
-<div class="key"><kbd>W</kbd><kbd>S</kbd> Throttle and reverse</div><div class="key"><kbd>A</kbd><kbd>D</kbd> Steer and turn in the air</div>
-<div class="key"><kbd>Space</kbd> Jump, press again to double jump</div><div class="key"><kbd>Space</kbd>+direction Flip</div>
-<div class="key"><kbd>Shift</kbd> Boost</div><div class="key"><kbd>X</kbd> Powerslide</div>
-<div class="key"><kbd>Q</kbd><kbd>E</kbd> Air roll</div><div class="key"><kbd>C</kbd> Toggle ball cam</div>
-<div class="key"><kbd>R</kbd> Restart</div><div class="key"><kbd>Esc</kbd> Back to menu</div>
-</div></section>
-<section id="faq"><h2 class="rv">Questions</h2><br>
-<details class="rv"><summary>Do I need to download anything?</summary><p>No. The game runs in your browser. It works best on a computer with a keyboard.</p></details>
-<details class="rv"><summary>Is my progress saved?</summary><p>Yes. Coins, unlocks, stats and settings are saved in your browser on this website. Use Settings → Export save to move your progress to another browser or device.</p></details>
-<details class="rv"><summary>Do cars have different stats?</summary><p>No. Every car, wheel, topper and trail is cosmetic, so matches are decided by skill.</p></details>
-<details class="rv"><summary>How do I unlock more items?</summary><p>Win matches for coins and XP, complete challenges, buy items in the Shop, or open mystery crates.</p></details>
-</section>
-<div class="cta rv"><h2>Ready for kickoff?</h2><a class="btn" href="/play/">▶ Start playing</a></div>
-</main>
-<footer>Turbo Kickoff · an original browser game</footer>
-<script>
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);e.target.querySelectorAll&&e.target.querySelectorAll('[data-n]').forEach(c=>count(c))}}),{threshold:.15});
-document.querySelectorAll('.rv').forEach(e=>io.observe(e));
-function count(el){const to=+el.dataset.n;let n=0;const t=setInterval(()=>{n+=Math.max(1,Math.round(to/20));if(n>=to){n=to;clearInterval(t)}el.textContent=n},40)}
-</script>
-</body></html>
+<a class="btn" href="/play">▶ Play</a>
+</div></body></html>
